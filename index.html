@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Top Rated Dentist in {{City}} | {{ClinicName}}</title>
+    <meta name="description" content="Expert dental implants, root canal treatment, and smile makeovers in {{City}}. Affordable cost, painless laser tech. Book an appointment today.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Yeseva+One&family=Outfit:wght@100;200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-cream: #F5F1EA;
+            --text-dark: #111111;
+            --text-light: #555555; 
+            --gold: #D4AF37;
+            --font-outfit: 'Outfit', sans-serif; 
+            --font-geneve: 'Playfair Display', serif; 
+            --font-toronto: 'Yeseva One', display; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-outfit); }
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        body { background: var(--bg-cream); color: var(--text-dark); overflow-x: hidden; margin: 0; }
+
+        /* NAVBAR */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 30px 5%; z-index: 100; position: fixed; width: 100%; top: 0; }
+        .logo { font-family: var(--font-toronto); font-size: 1.8rem; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; color: var(--text-dark); }
+        .logo span { background: var(--text-dark); color: var(--bg-cream); padding: 2px 8px; border-radius: 6px; font-size: 1.2rem; font-family: var(--font-toronto); }
+        .nav-links { display: flex; gap: 40px; font-size: 0.95rem; }
+        .nav-links div { cursor: pointer; transition: 0.3s; font-weight: 500;}
+        .nav-links div:hover { color: var(--gold); }
+        .login-btn { background: var(--text-dark); color: #fff; padding: 12px 28px; border-radius: 50px; text-decoration: none; font-size: 0.9rem; transition: 0.3s; font-weight: 600;}
+        .login-btn:hover { background: var(--gold); color: #111; }
+
+        /* HERO SECTION */
+        .hero-fixed-container { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 1; background: radial-gradient(circle at 50% 50%, #ffffff 0%, var(--bg-cream) 100%); display: flex; justify-content: space-between; align-items: center; padding: 0 5%; }
+        .hero-canvas { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(5.5); width: 200px; height: 200px; z-index: 10; pointer-events: none; }
+        .hero-tooth, .hero-screw { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; will-change: transform; }
+        .hero-tooth { z-index: 2; filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.2)); }
+        .hero-screw { z-index: 1; filter: drop-shadow(0px 8px 10px rgba(0,0,0,0.15)); }
+
+        .bg-watermark { position: absolute; bottom: 5%; left: 50%; transform: translateX(-50%); font-size: 18vw; font-family: var(--font-geneve); font-weight: 600; color: rgba(17, 17, 17, 0.03); pointer-events: none; letter-spacing: -2px; line-height: 0.8; z-index: 1; white-space: nowrap;}
+        
+        .left-content { width: 40%; z-index: 4; position: relative;}
+        .trust-badge { display: inline-block; background: rgba(255,255,255,0.6); padding: 8px 18px; border-radius: 50px; font-size: 0.8rem; margin-bottom: 25px; border: 1px solid rgba(0,0,0,0.05); color: var(--gold); font-weight: 600;}
+        .left-content h1 { font-family: var(--font-geneve); font-size: 5rem; font-weight: 500; line-height: 1.05; margin-bottom: 20px; letter-spacing: -1px; }
+        .left-content p { font-size: 1.1rem; color: var(--text-light); margin-bottom: 30px; line-height: 1.6; max-width: 400px; }
+        
+        .cta-group { display: flex; gap: 15px; align-items: center; }
+        .cta-btn { background: var(--text-dark); color: #fff; padding: 16px 32px; border-radius: 50px; text-decoration: none; font-size: 0.95rem; display: inline-flex; align-items: center; transition: 0.3s;} 
+        .cta-btn:hover { background: var(--gold); color: #111; }
+        .cta-outline { background: transparent; color: var(--text-dark); border: 1px solid rgba(0,0,0,0.2); }
+        .cta-outline:hover { border-color: var(--text-dark); background: transparent; }
+
+        .right-content { width: 35%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; z-index: 4; position: relative;}
+        .h1-visual { font-family: var(--font-geneve); font-size: 5.5rem; font-weight: 500; line-height: 1.05; margin-bottom: 50px; letter-spacing: -1px; color: var(--text-dark);}
+        .h1-visual span { color: var(--gold); font-style: italic; font-weight: 400; }
+        
+        .stats-grid { display: flex; flex-direction: column; gap: 30px; text-align: right; }
+        .stat h3 { font-family: var(--font-toronto); font-size: 3rem; font-weight: 400; margin-bottom: 5px; color: var(--text-dark); }
+        .stat p { font-size: 0.8rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; font-weight: 600;}
+
+        /* 🔥 SERVICES STACK (SOLID BACKGROUND ADDED) 🔥 */
+        .cards-stack-wrapper { position: relative; margin-top: 100vh; width: 100%; z-index: 10; background: var(--bg-cream); }
+        .sticky-panel { position: sticky; top: 0; width: 100%; height: 100vh; display: flex; border-top-left-radius: 40px; border-top-right-radius: 40px; box-shadow: 0 -30px 60px rgba(0,0,0,0.05); overflow: hidden; will-change: transform, filter, opacity; }
+        
+        .panel-1 { background: #ffffff; z-index: 11; }
+        
+        /* 🔥 THE BULLETPROOF KACHRA FIX: 250vh Solid Wrapper 🔥 */
+        .panel-2-wrapper { height: 250vh; background: var(--bg-cream); position: relative; z-index: 12; border-top-left-radius: 40px; border-top-right-radius: 40px; box-shadow: 0 -30px 60px rgba(0,0,0,0.05); }
+        .panel-2 { background: var(--bg-cream); border-radius: 0; box-shadow: none; z-index: 12; } 
+        
+        .panel-3 { background: #ffffff; z-index: 13; }
+
+        .slide-left { width: 50%; height: 100%; display: flex; align-items: center; padding-left: 8%; position: relative; border-right: 1px solid rgba(0,0,0,0.05); z-index: 5;}
+        .bg-num { position: absolute; top: 50%; left: 5%; transform: translateY(-50%); font-family: var(--font-geneve); font-size: 28vw; font-weight: 500; color: rgba(0, 0, 0, 0.02); line-height: 1; pointer-events: none; z-index: 1; }
+        .slide-text { position: relative; width: 80%; z-index: 10; }
+        .slide-text h4 { font-size: 0.85rem; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; font-weight: 600;}
+        .slide-text h2 { font-family: var(--font-geneve); font-size: 5rem; font-weight: 400; line-height: 1; color: var(--text-dark); margin-bottom: 20px; letter-spacing: -2px; }
+        .slide-text h2 i { color: #888; font-style: italic; font-weight: 300; }
+        .divider-line { width: 80px; height: 2px; background: var(--gold); margin-bottom: 30px; }
+        .slide-text p { color: var(--text-light); font-size: 1.1rem; line-height: 1.7; margin-bottom: 30px; font-weight: 300; max-width: 450px;}
+        
+        .ai-overview-tags { display: flex; gap: 10px; flex-wrap: wrap; max-width: 450px;}
+        .ai-tag { background: rgba(0,0,0,0.04); border: 1px solid rgba(0,0,0,0.05); padding: 6px 12px; border-radius: 5px; font-size: 0.8rem; font-weight: 600; color: var(--text-dark); display: flex; align-items: center; gap: 6px;}
+        .ai-tag i { color: var(--gold); font-style: normal;}
+
+        .slide-right { width: 50%; height: 100%; position: relative; display: flex; align-items: center; justify-content: center; z-index: 5; }
+        .museum-glow { position: absolute; width: 80%; height: 80%; background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%); border-radius: 50%; z-index: 1; }
+        .anim-canvas { position: relative; width: 90vh; height: 90vh; display: flex; align-items: center; justify-content: center; z-index: 2; }
+        .anim-part { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 50px rgba(0,0,0,0.1)); }
+        #service2-canvas { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 50px rgba(0,0,0,0.15)); }
+
+        /* CONTENT FLOW WRAPPER */
+        .content-flow-wrapper { position: relative; z-index: 15; background: var(--bg-cream); }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h4 { font-size: 0.85rem; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; font-weight: 600;}
+        .section-header h2 { font-family: var(--font-geneve); font-size: 4rem; font-weight: 400; color: var(--text-dark); letter-spacing: -1px; }
+
+        /* BEFORE & AFTER SECTION */
+        .before-after-section { background: var(--bg-cream); padding: 120px 5%; display: flex; flex-direction: column; align-items: center; }
+        .ba-container { position: relative; width: 100%; max-width: 1000px; height: 60vh; min-height: 500px; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.05); cursor: ew-resize; }
+        .ba-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+        .ba-before-wrapper { position: absolute; top: 0; left: 0; width: 50%; height: 100%; overflow: hidden; z-index: 2; }
+        .ba-before-wrapper img { width: 1000px; height: 100%; max-width: none; object-fit: cover; }
+        .ba-slider-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: var(--gold); z-index: 3; transform: translateX(-50%); pointer-events: none; }
+        .ba-slider-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 50px; height: 50px; background: var(--gold); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 10px 20px rgba(0,0,0,0.2); color: #fff; font-weight: bold; }
+        .ba-label { position: absolute; top: 20px; background: rgba(17,17,17,0.8); color: var(--gold); padding: 8px 16px; border-radius: 50px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; z-index: 4; pointer-events: none; font-weight: 600;}
+        .label-before { left: 20px; }
+        .label-after { right: 20px; }
+
+        /* CLINIC EXPERIENCE */
+        .clinic-section { background: #111111; color: #fff; padding: 120px 5%; }
+        .clinic-header h2 { color: #fff; }
+        .clinic-gallery { display: flex; gap: 20px; height: 60vh; width: 100%; max-width: 1200px; margin: 0 auto; }
+        .clinic-img { flex: 1; position: relative; border-radius: 20px; overflow: hidden; transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1); cursor: pointer; }
+        .clinic-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; opacity: 0.5; filter: grayscale(80%); }
+        .clinic-img:hover { flex: 2.5; }
+        .clinic-img:hover img { opacity: 1; filter: grayscale(0%); }
+        .img-overlay-text { position: absolute; bottom: 30px; left: 30px; font-family: var(--font-geneve); font-size: 1.5rem; opacity: 0; transition: 0.3s; color: var(--gold);}
+        .clinic-img:hover .img-overlay-text { opacity: 1; }
+
+        /* PREMIUM TECH SECTION */
+        .tech-section { padding: 120px 5%; background: #1a1a1a; position: relative; overflow: hidden; }
+        .tech-section .section-header h2 { color: #fff; }
+        .tech-bg-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%); z-index: 1; pointer-events: none;}
+        .tech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 1200px; margin: 0 auto; perspective: 1000px; position: relative; z-index: 2; }
+        .tech-card { background: rgba(255, 255, 255, 0.03); padding: 60px 40px; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); text-align: center; transform-style: preserve-3d; cursor: crosshair; transition: border 0.3s;}
+        .tech-card:hover { border-color: var(--gold); }
+        .tech-icon-wrapper { width: 90px; height: 90px; background: rgba(212, 175, 55, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px; border: 1px solid rgba(212, 175, 55, 0.3); transform: translateZ(60px); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .tech-icon-wrapper svg { width: 40px; height: 40px; stroke: var(--gold); stroke-width: 1.5; fill: none; }
+        .tech-card h3 { font-family: var(--font-geneve); font-size: 2rem; margin-bottom: 15px; color: #fff; transform: translateZ(40px); }
+        .tech-card p { font-size: 1rem; color: #aaa; line-height: 1.7; transform: translateZ(20px); }
+
+        /* MEET THE MASTER */
+        .master-section { background: #ffffff; padding: 120px 5%; display: flex; align-items: center; justify-content: center; gap: 80px; }
+        .master-left { width: 40%; max-width: 500px; position: relative;}
+        .master-img { width: 100%; border-radius: 20px; box-shadow: 0 40px 80px rgba(0,0,0,0.1); object-fit: cover; aspect-ratio: 4/5; }
+        .doc-badges { position: absolute; bottom: -20px; left: -20px; background: #111; padding: 20px; border-radius: 15px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);}
+        .doc-badges span { display: block; color: var(--gold); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-weight: 600;}
+        .doc-badges span:last-child { margin-bottom: 0; color: #fff;}
+        .master-right { width: 45%; max-width: 600px; }
+        .master-right h4 { font-size: 0.85rem; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; font-weight: 600;}
+        .master-right h2 { font-family: var(--font-geneve); font-size: 4.5rem; line-height: 1; color: var(--text-dark); margin-bottom: 20px; letter-spacing: -2px; }
+        .doc-qualifications { font-size: 1rem; color: var(--text-dark); font-weight: 600; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid rgba(0,0,0,0.1);}
+        .doc-qualifications i { color: var(--text-light); font-weight: 400; font-style: normal; margin-left: 10px;}
+        .master-right p { font-size: 1.1rem; color: var(--text-light); line-height: 1.8; margin-bottom: 30px; }
+        .doc-signature { font-family: var(--font-geneve); font-size: 2.5rem; font-style: italic; color: var(--gold); }
+
+        /* AUTHENTIC REVIEWS SECTION */
+        .review-section { padding: 120px 0; background: var(--bg-cream); overflow: hidden; position: relative; border-top: 1px solid rgba(0,0,0,0.05);}
+        .review-section::before, .review-section::after { content: ''; position: absolute; top: 0; width: 15%; height: 100%; z-index: 5; pointer-events: none; }
+        .review-section::before { left: 0; background: linear-gradient(to right, var(--bg-cream) 0%, transparent 100%); }
+        .review-section::after { right: 0; background: linear-gradient(to left, var(--bg-cream) 0%, transparent 100%); }
+        .gbp-badge { background: #fff; border: 1px solid rgba(0,0,0,0.05); padding: 10px 20px; border-radius: 50px; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.02);}
+        .gbp-badge span { font-weight: 600; color: #111; }
+        .gbp-badge img { width: 20px; }
+        .review-track-container { width: 100%; overflow: hidden; display: flex; }
+        .review-track { display: flex; gap: 40px; padding: 40px 0; animation: scrollReviews 40s linear infinite; width: max-content; }
+        .review-track:hover { animation-play-state: paused; }
+        @keyframes scrollReviews { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .review-card { width: 450px; flex-shrink: 0; background: #fff; padding: 50px; border-radius: 24px; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 20px 40px rgba(0,0,0,0.03); position: relative; transition: 0.4s ease; }
+        .review-card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(0,0,0,0.08); border-color: var(--gold); } 
+        .quote-mark { position: absolute; top: 30px; right: 40px; font-family: var(--font-geneve); font-size: 8rem; color: rgba(212, 175, 55, 0.1); line-height: 1; pointer-events: none; }
+        .stars { color: var(--gold); font-size: 1.2rem; margin-bottom: 25px; letter-spacing: 2px;}
+        .review-text { font-size: 1.15rem; line-height: 1.7; color: var(--text-light); font-style: italic; margin-bottom: 40px; position: relative; z-index: 2;}
+        .patient-info { display: flex; align-items: center; gap: 20px; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 25px;}
+        .patient-avatar { width: 60px; height: 60px; border-radius: 50%; background: var(--bg-cream); display: flex; align-items: center; justify-content: center; font-family: var(--font-geneve); font-weight: 600; font-size: 1.4rem; color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.3);}
+        .patient-details h5 { font-family: var(--font-outfit); font-size: 1.1rem; font-weight: 600; color: #111; margin-bottom: 4px;}
+        .patient-details span { font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* TREATMENT SUMMARY BLOCK */
+        .ai-summary-section { background: #ffffff; padding: 100px 5% 0 5%; border-top: 1px solid rgba(0,0,0,0.05); }
+        .ai-summary-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; background: var(--bg-cream); padding: 40px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 20px 40px rgba(0,0,0,0.02);}
+        .ai-block { text-align: center; border-right: 1px solid rgba(0,0,0,0.1); padding: 0 10px;}
+        .ai-block:last-child { border-right: none; }
+        .ai-block h5 { font-size: 0.85rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; font-weight: 600;}
+        .ai-block p { font-family: var(--font-geneve); font-size: 1.5rem; color: var(--text-dark); line-height: 1.2;}
+
+        /* FAQ SECTION */
+        .faq-section { background: #ffffff; padding: 100px 5% 120px 5%; }
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item { border-bottom: 1px solid rgba(0,0,0,0.1); padding: 30px 0; cursor: pointer; }
+        .faq-question { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-geneve); font-size: 1.5rem; color: var(--text-dark); transition: color 0.3s;}
+        .faq-item:hover .faq-question { color: var(--gold); }
+        .faq-icon { font-size: 1.5rem; font-weight: 300; transition: transform 0.3s; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; color: var(--text-light); font-size: 1.1rem; line-height: 1.6; }
+        .faq-answer p { padding-top: 20px; }
+        .faq-item.active .faq-answer { max-height: 200px; }
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
+
+        /* WOW SECTION */
+        .wow-section { padding: 120px 5%; background: #ffffff; display: flex; align-items: center; justify-content: center; gap: 60px;}
+        .wow-left { width: 50%; max-width: 600px; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.1); }
+        .wow-right { width: 50%; max-width: 500px; }
+        .wow-header { margin-bottom: 40px; }
+        .wow-header h4 { font-size: 0.85rem; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; font-weight: 600; }
+        .wow-header h2 { font-family: var(--font-geneve); font-size: 4rem; font-weight: 400; color: #111; letter-spacing: -1px; line-height: 1.1; }
+        
+        .wow-steps-wrapper { display: flex; flex-direction: column; gap: 40px; width: 100%; }
+        .wow-step { width: 100%; position: relative; }
+        .wow-step h3 { font-family: var(--font-geneve); font-size: 2rem; color: var(--text-dark); margin-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; padding-bottom: 5px; }
+        .wow-step p { font-size: 1.1rem; color: var(--text-light); line-height: 1.6; }
+
+        /* PROGRAMMATIC FOOTER */
+        .premium-footer { background: #111111; color: #fff; padding-top: 100px; display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden;}
+        .footer-bg-glow { position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%); top: 0; left: 50%; transform: translateX(-50%); border-radius: 50%; pointer-events: none;}
+        .premium-footer h2 { font-family: var(--font-geneve); font-size: 7vw; font-weight: 400; text-align: center; line-height: 1; margin-bottom: 60px; z-index: 2; position: relative; }
+        .premium-footer h2 i { color: var(--gold); font-weight: 300; }
+        
+        .magnetic-wrapper { padding: 40px; border-radius: 50%; z-index: 5; margin-bottom: 50px;}
+        .magnetic-btn { width: 180px; height: 180px; background: var(--gold); color: #111; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; text-align: center; transition: background 0.3s; box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);}
+        .magnetic-btn:hover { background: #fff; color: #111; } 
+        
+        .seo-footer-grid { width: 90%; max-width: 1200px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 60px 0; border-top: 1px solid rgba(255,255,255,0.1); z-index: 5; position: relative;}
+        .seo-col h4 { font-family: var(--font-outfit); font-size: 1.2rem; color: #fff; margin-bottom: 20px; font-weight: 500;}
+        .seo-col ul { list-style: none; }
+        .seo-col ul li { margin-bottom: 12px; }
+        .seo-col ul li a { color: #888; text-decoration: none; transition: 0.3s; font-size: 0.95rem; }
+        .seo-col ul li a:hover { color: var(--gold); }
+        .map-container { width: 100%; height: 200px; background: #222; border-radius: 15px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #555; font-size: 0.9rem;}
+        .footer-bottom { width: 90%; max-width: 1200px; display: flex; justify-content: space-between; font-size: 0.85rem; color: #666; text-transform: uppercase; letter-spacing: 2px; border-top: 1px solid rgba(255,255,255,0.1); padding: 30px 0; z-index: 5;}
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><span>{{ClinicInitial}}</span> {{ClinicName}}</div>
+        <div class="nav-links">
+            <div class="active">Home</div>
+            <div>Services</div>
+            <div>Our Doctors</div>
+            <div>Location</div>
+        </div>
+        <a href="tel:{{PhoneNumber}}" class="login-btn">Call Now</a>
+    </nav>
+
+    <div class="hero-fixed-container">
+        <div class="hero-canvas">
+            <img class="hero-screw" src="https://i.ibb.co/5XJKbp1p/New-Project-2.png" alt="Screw Base" style="transform: translateY(0);">
+            <img class="hero-tooth" src="https://i.ibb.co/v8D4gLV/New-Project-4.png" alt="Tooth Crown" style="transform: translateY(0);">
+        </div>
+        <div class="bg-watermark">{{ClinicName}}</div>
+        <div class="left-content">
+            <div class="trust-badge">✦ Award Winning Clinic in {{City}}</div>
+            <h1>Top Rated Dentist<br>in {{City}}</h1>
+            <p>We combine advanced 3D technology and artistic precision to ensure your smile is crafted to absolute perfection.</p>
+            <div class="cta-group">
+                <a href="#" class="cta-btn">Book Consultation →</a>
+                <a href="https://wa.me/{{PhoneNumber}}" class="cta-btn cta-outline">WhatsApp Us</a>
+            </div>
+        </div>
+        <div class="right-content">
+            <h2 class="h1-visual">& Straight<br><span>Smile</span></h2>
+            <div class="stats-grid">
+                <div class="stat"><h3>5000+</h3><p>Happy<br>Patients</p></div>
+                <div class="stat"><h3>{{GoogleRating}}★</h3><p>Google<br>Rating</p></div>
+            </div>
+        </div>
+    </div> 
+
+    <div class="cards-stack-wrapper">
+        
+        <div class="sticky-panel panel-1">
+            <div class="slide-left">
+                <div class="bg-num">01</div>
+                <div class="slide-text">
+                    <h4>Service 01</h4>
+                    <h2>Digital<br><i>Crowns.</i></h2>
+                    <div class="divider-line"></div>
+                    <p>Ultra-precise 3D mapped crowns that fit perfectly. Experience a Hollywood-level smile makeover with digital workflows.</p>
+                    <div class="ai-overview-tags">
+                        <div class="ai-tag"><i>⏱</i> Time: 1 Visit</div>
+                        <div class="ai-tag"><i>💰</i> Cost: {{CrownPriceRange}}</div>
+                        <div class="ai-tag"><i>❤️</i> Recovery: Instant</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-right">
+                <div class="museum-glow"></div>
+                <div class="anim-canvas">
+                    <img class="anim-part s1-root" src="https://i.ibb.co/mCShvn4D/New-Project-7.png" alt="Root">
+                    <img class="anim-part s1-cap" src="https://i.ibb.co/Hp38fTYN/New-Project-6.png" alt="Crown Cap" style="transform: translateY(-50%); opacity: 0;">
+                </div>
+            </div>
+        </div>
+        
+        <div class="panel-2-wrapper">
+            <div class="sticky-panel panel-2">
+                <div class="slide-left">
+                    <div class="bg-num">02</div>
+                    <div class="slide-text">
+                        <h4>Service 02</h4>
+                        <h2>Advanced<br><i>Restorations.</i></h2>
+                        <div class="divider-line"></div>
+                        <p>Experience the future of dentistry. Integrating ultra-precise digital mapping for flawless structural integrity and perfect fit.</p>
+                        <div class="ai-overview-tags">
+                            <div class="ai-tag"><i>⏱</i> Time: 2 Visits</div>
+                            <div class="ai-tag"><i>💰</i> Cost: {{RestorationPrice}}</div>
+                            <div class="ai-tag"><i>✨</i> Method: 3D Mapping</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-right">
+                    <div class="museum-glow"></div>
+                    <div class="anim-canvas">
+                        <canvas id="service2-canvas" width="1000" height="1000"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sticky-panel panel-3">
+            <div class="slide-left">
+                <div class="bg-num">03</div>
+                <div class="slide-text">
+                    <h4>Service 03</h4>
+                    <h2>Precision<br><i>Implants.</i></h2>
+                    <div class="divider-line"></div>
+                    <p>Permanent, natural-looking aesthetics engineered for lifelong durability. A masterclass in modern dental restoration.</p>
+                    <div class="ai-overview-tags">
+                        <div class="ai-tag"><i>⏱</i> Time: 45 Mins</div>
+                        <div class="ai-tag"><i>❤️</i> Feel: Painless Laser</div>
+                        <div class="ai-tag"><i>⭐</i> Warranty: Lifetime</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-right">
+                <div class="museum-glow"></div>
+                <div class="anim-canvas">
+                    <img class="anim-part s3-implant" src="https://i.ibb.co/spPqkgmF/8501a7c795543f6e00df70a918dc429d-removebg-preview.png" alt="Precision Implants">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-flow-wrapper">
+
+        <div class="before-after-section">
+            <div class="section-header">
+                <h4>Transformations</h4>
+                <h2>Life-Changing Smiles.</h2>
+            </div>
+            <div class="ba-container" id="baContainer">
+                <img class="ba-img ba-after-img" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=1000" alt="After Smile">
+                <div class="ba-label label-after">After</div>
+                <div class="ba-before-wrapper" id="baWrapper">
+                    <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=1000" alt="Before Smile">
+                    <div class="ba-label label-before">Before</div>
+                </div>
+                <div class="ba-slider-handle" id="baHandle">
+                    <div class="ba-slider-btn">↔</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="clinic-section">
+            <div class="section-header clinic-header">
+                <h4>The Environment</h4>
+                <h2>Experience true luxury.</h2>
+            </div>
+            <div class="clinic-gallery">
+                <div class="clinic-img">
+                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=1000" alt="Clinic Interior">
+                    <div class="img-overlay-text">The Lounge</div>
+                </div>
+                <div class="clinic-img">
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=1000" alt="Surgery Room">
+                    <div class="img-overlay-text">Operating Suite</div>
+                </div>
+                <div class="clinic-img">
+                    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=1000" alt="Recovery Room">
+                    <div class="img-overlay-text">Private Recovery</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-section">
+            <div class="tech-bg-glow"></div>
+            <div class="section-header">
+                <h4>Innovation</h4>
+                <h2>Technology driving precision.</h2>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon-wrapper">
+                        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3>3D CBCT Scans</h3>
+                    <p>Ultra-HD jaw mapping ensures zero errors and precise implant angles for lifelong stability.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon-wrapper">
+                        <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3>Painless Lasers</h3>
+                    <p>Soft-tissue laser therapy for bloodless, pain-free treatments and ultra-fast recovery times.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon-wrapper">
+                        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-linecap="round"/><path d="M9 9h6M9 15h6" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3>In-House Milling</h3>
+                    <p>Get your digital crowns designed, milled, and fitted perfectly within a single clinic visit.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="master-section">
+            <div class="master-left">
+                <img class="master-img" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=1000" alt="Lead Surgeon">
+                <div class="doc-badges">
+                    <span>15+ Years Exp.</span>
+                    <span>5000+ Smiles</span>
+                    <span>Top Rated</span>
+                </div>
+            </div>
+            <div class="master-right">
+                <h4>The Visionary</h4>
+                <h2>Meet<br>Dr. {{DoctorName}}.</h2>
+                
+                <div class="doc-qualifications">
+                    {{DoctorQualifications}} <i>| Reg No: {{DoctorRegNo}}</i>
+                </div>
+
+                <p>With exclusive experience in implantology and digital aesthetic dentistry, our expert surgeon combines medical precision with architectural design to craft the perfect human smile.</p>
+                <div class="doc-signature">Expert Care</div>
+            </div>
+        </div>
+
+        <div class="review-section">
+            <div class="section-header">
+                <h4>Testimonials</h4>
+                <h2>Stories of confident smiles.</h2>
+                <br>
+                <div class="gbp-badge">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google">
+                    <span>{{GoogleRating}} Rating • Based on {{GoogleReviewCount}} Reviews</span>
+                </div>
+            </div>
+            <div class="review-track-container">
+                <div class="review-track">
+                    <div class="review-card">
+                        <div class="quote-mark">"</div>
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">{{ReviewText_1}}</p>
+                        <div class="patient-info">
+                            <div class="patient-avatar">G</div>
+                            <div class="patient-details"><h5>{{ReviewerName_1}}</h5><span>Google Review</span></div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="quote-mark">"</div>
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">{{ReviewText_2}}</p>
+                        <div class="patient-info">
+                            <div class="patient-avatar">G</div>
+                            <div class="patient-details"><h5>{{ReviewerName_2}}</h5><span>Google Review</span></div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="quote-mark">"</div>
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">{{ReviewText_3}}</p>
+                        <div class="patient-info">
+                            <div class="patient-avatar">G</div>
+                            <div class="patient-details"><h5>{{ReviewerName_3}}</h5><span>Google Review</span></div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="quote-mark">"</div>
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">{{ReviewText_1}}</p>
+                        <div class="patient-info">
+                            <div class="patient-avatar">G</div>
+                            <div class="patient-details"><h5>{{ReviewerName_1}}</h5><span>Google Review</span></div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="quote-mark">"</div>
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">{{ReviewText_2}}</p>
+                        <div class="patient-info">
+                            <div class="patient-avatar">G</div>
+                            <div class="patient-details"><h5>{{ReviewerName_2}}</h5><span>Google Review</span></div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="quote-mark">"</div>
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">{{ReviewText_3}}</p>
+                        <div class="patient-info">
+                            <div class="patient-avatar">G</div>
+                            <div class="patient-details"><h5>{{ReviewerName_3}}</h5><span>Google Review</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ai-summary-section">
+            <div class="section-header">
+                <h4>Treatment Summary</h4>
+                <h2>Treatment at a Glance.</h2>
+            </div>
+            <div class="ai-summary-grid">
+                <div class="ai-block">
+                    <h5>Treatment Time</h5>
+                    <p>1 - 2 Visits</p>
+                </div>
+                <div class="ai-block">
+                    <h5>Recovery Time</h5>
+                    <p>Immediate</p>
+                </div>
+                <div class="ai-block">
+                    <h5>Success Rate</h5>
+                    <p>99.2%</p>
+                </div>
+                <div class="ai-block">
+                    <h5>Avg. Cost in {{City}}</h5>
+                    <p>{{AvgCost}}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">Is the dental implant procedure painful? <span class="faq-icon">+</span></div>
+                    <div class="faq-answer">
+                        <p>Not at all. We utilize advanced soft-tissue lasers and precise local anesthesia to ensure a completely painless experience. Most patients report feeling much less discomfort than a standard extraction.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How long does a digital crown take? <span class="faq-icon">+</span></div>
+                    <div class="faq-answer">
+                        <p>With our in-house 3D milling technology, we can design, create, and fit your custom digital crown in a single visit, saving you the hassle of wearing temporary crowns for weeks.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What is the cost of a full smile makeover? <span class="faq-icon">+</span></div>
+                    <div class="faq-answer">
+                        <p>Costs vary depending on the customized treatment plan. We recommend booking a consultation where we use our 3D CBCT scanners to provide you with a precise, transparent breakdown of your personalized treatment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wow-section" id="wowSection">
+            <div class="wow-left">
+                <video autoplay loop muted playsinline style="width: 100%; height: auto; object-fit: contain; border-radius: 20px;">
+                    <source src="TERA_VIDEO_LINK_YAHAN_AAYEGA.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="wow-right">
+                <div class="wow-header">
+                    <h4>The Process</h4>
+                    <h2>The Science Behind Your Smile.</h2>
+                </div>
+                <div class="wow-steps-wrapper">
+                    <div class="wow-step">
+                        <h3>1. Titanium Base</h3>
+                        <p>A surgical-grade titanium implant is placed securely into the jawbone.</p>
+                    </div>
+                    <div class="wow-step">
+                        <h3>2. Custom Root</h3>
+                        <p>An abutment is attached to act as a solid, permanent foundation.</p>
+                    </div>
+                    <div class="wow-step">
+                        <h3>3. Perfect Crown</h3>
+                        <p>Your ultra-HD ceramic crown is placed for a flawless, natural look.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="premium-footer">
+            <div class="footer-bg-glow"></div>
+            <h2>Book your smile<br><i>transformation.</i></h2>
+            
+            <div class="magnetic-wrapper" id="magWrapper">
+                <a href="#" class="magnetic-btn" id="magBtn">Book Now</a>
+            </div>
+
+            <div class="seo-footer-grid">
+                <div class="seo-col">
+                    <h4>Top Services in {{City}}</h4>
+                    <ul>
+                        <li><a href="/dental-implants-in-{{CitySlug}}">Dental Implants</a></li>
+                        <li><a href="/root-canal-in-{{CitySlug}}">Painless Root Canal</a></li>
+                        <li><a href="/smile-makeover-in-{{CitySlug}}">Smile Makeovers</a></li>
+                        <li><a href="/clear-aligners-in-{{CitySlug}}">Clear Aligners</a></li>
+                    </ul>
+                </div>
+                <div class="seo-col">
+                    <h4>About {{ClinicName}}</h4>
+                    <ul>
+                        <li><a href="/about-dr-{{DoctorSlug}}">Meet Dr. {{DoctorName}}</a></li>
+                        <li><a href="/reviews">Patient Reviews</a></li>
+                        <li><a href="/technology">Our Technology</a></li>
+                        <li><a href="/cost-and-financing">Cost & Financing</a></li>
+                    </ul>
+                </div>
+                <div class="seo-col">
+                    <h4>Find Us in {{City}}</h4>
+                    <div class="map-container">
+                        [ Google Map Embed for {{ClinicName}}, {{City}} ]
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2026 {{ClinicName}} {{City}}</div>
+                <div style="display:flex; gap: 30px;">
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+        </footer>
+
+    </div> 
+
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        const lenis = new Lenis({ lerp: 0.1, smoothWheel: true })
+        gsap.registerPlugin(ScrollTrigger);
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time)=>{ lenis.raf(time * 1000) });
+        gsap.ticker.lagSmoothing(0, 0);
+
+        // HERO SCROLL ANIMATION
+        gsap.to(".hero-tooth", { 
+            yPercent: -100, 
+            opacity: 0,
+            ease: "none",
+            scrollTrigger: { trigger: ".hero-fixed-container", start: "top top", end: "bottom top", scrub: true } 
+        });
+        gsap.to(".hero-screw", { 
+            yPercent: 100, 
+            opacity: 0,
+            ease: "none",
+            scrollTrigger: { trigger: ".hero-fixed-container", start: "top top", end: "bottom top", scrub: true } 
+        });
+        gsap.to(".hero-fixed-container", {
+            scale: 0.85, opacity: 0.4, filter: "blur(8px)",  
+            scrollTrigger: { trigger: ".cards-stack-wrapper", start: "top bottom", end: "top top", scrub: true }
+        });
+
+        // CARDS STACKING
+        let panels = gsap.utils.toArray(".sticky-panel");
+        panels.forEach((panel, i) => {
+            if (i !== panels.length - 1) {
+                gsap.to(panel, {
+                    scale: 0.85, opacity: 0.4, filter: "blur(8px)",  
+                    scrollTrigger: { trigger: panels[i + 1], start: "top bottom", end: "top top", scrub: true }
+                });
+            }
+        });
+
+        // SERVICE 1 SCROLL SNAP
+        gsap.set(".s1-root", { opacity: 1 });
+        gsap.to(".s1-cap", {
+            yPercent: 50, 
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+                trigger: ".panel-1",
+                start: "top center",
+                end: "center center",
+                scrub: true
+            }
+        });
+
+        // 🔥 SERVICE 2 CANVAS ANIMATION 🔥
+        const canvas = document.getElementById("service2-canvas");
+        const context = canvas.getContext("2d", { alpha: true });
+        
+        canvas.width = 1000; 
+        canvas.height = 1000;
+        
+        const frameCount = 40; 
+        const images = [];
+        
+        const framesObj = { frame: 9 };
+
+        for (let i = 1; i <= frameCount; i++) {
+            const img = new Image();
+            img.src = `./frames/1 (1)/1 (${i}).png`; 
+            images.push(img);
+        }
+        
+        images[8].onload = () => {
+            context.drawImage(images[8], 0, 0, canvas.width, canvas.height);
+        };
+
+        function renderService2() {
+            requestAnimationFrame(() => {
+                context.clearRect(0, 0, canvas.width, canvas.height);
+                let idx = Math.round(framesObj.frame) - 1;
+                if(idx < 0) idx = 0;
+                if(idx > frameCount - 1) idx = frameCount - 1;
+                
+                if(images[idx] && images[idx].complete) { 
+                    context.drawImage(images[idx], 0, 0, canvas.width, canvas.height);
+                }
+            });
+        }
+
+        let s2Timeline = gsap.timeline({
+            scrollTrigger: {
+                trigger: ".panel-2-wrapper",
+                start: "top top", 
+                end: "bottom bottom", 
+                scrub: 1
+            },
+            onUpdate: renderService2 
+        });
+
+        s2Timeline.to(framesObj, { frame: 19, duration: 5, ease: "none" })
+                  .to(framesObj, { frame: frameCount, duration: 2, ease: "none" });
+
+
+        // 🔥 SERVICE 3 ANIMATION (Tilted & Rocking Effect) 🔥
+        gsap.fromTo(".s3-implant", 
+            { opacity: 0, y: 150, scale: 0.8, rotation: -12 }, 
+            {
+                y: 0, scale: 1.1, opacity: 1, rotation: 6, ease: "none",
+                scrollTrigger: { 
+                    trigger: ".panel-3", 
+                    start: "top 80%", 
+                    end: "bottom top", 
+                    scrub: 1 
+                }
+            }
+        );
+
+        // BEFORE/AFTER SLIDER LOGIC
+        const baContainer = document.getElementById('baContainer');
+        const baWrapper = document.getElementById('baWrapper');
+        const baHandle = document.getElementById('baHandle');
+        let isDragging = false;
+        const moveSlider = (e) => {
+            if (!isDragging) return;
+            let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            let rect = baContainer.getBoundingClientRect();
+            let x = clientX - rect.left;
+            let percentage = Math.max(0, Math.min(x / rect.width * 100, 100)); 
+            baWrapper.style.width = percentage + '%';
+            baHandle.style.left = percentage + '%';
+        }
+        baContainer.addEventListener('mousedown', () => isDragging = true);
+        window.addEventListener('mouseup', () => isDragging = false);
+        window.addEventListener('mousemove', moveSlider);
+        baContainer.addEventListener('touchstart', () => isDragging = true);
+        window.addEventListener('touchend', () => isDragging = false);
+        window.addEventListener('touchmove', moveSlider);
+
+        // 3D TILT EFFECT FOR TECH CARDS
+        const techCards = document.querySelectorAll('.tech-card');
+        techCards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -12; 
+                const rotateY = ((x - centerX) / centerX) * 12;
+                gsap.to(card, { rotateX: rotateX, rotateY: rotateY, duration: 0.4, ease: 'power2.out', transformPerspective: 1000 });
+            });
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.7, ease: 'power2.out' });
+            });
+        });
+
+        // FAQ ACCORDION LOGIC
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(faq => faq.classList.remove('active')); 
+                if (!isActive) item.classList.add('active'); 
+            });
+        });
+
+        // MAGNETIC BUTTON EFFECT
+        const magWrapper = document.getElementById('magWrapper');
+        const magBtn = document.getElementById('magBtn');
+        if(magWrapper && magBtn) {
+            magWrapper.addEventListener('mousemove', (e) => {
+                const rect = magWrapper.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                gsap.to(magBtn, { x: x * 0.5, y: y * 0.5, duration: 0.3, ease: 'power2.out' });
+            });
+            magWrapper.addEventListener('mouseleave', () => {
+                gsap.to(magBtn, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.3)' });
+            });
+        }
+    </script>
+</body>
+</html>
